@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://drmx122soh0nk"
+path="res://.godot/imported/camada3_gazebo_5_telhado.obj-1b2f6cb75540fea6de154a91e4d242da.mesh"
+
+[deps]
+
+files=["res://.godot/imported/camada3_gazebo_5_telhado.obj-1b2f6cb75540fea6de154a91e4d242da.mesh"]
+
+source_file="res://assets/plants/camada3_gazebo_5_telhado.obj"
+dest_files=["res://.godot/imported/camada3_gazebo_5_telhado.obj-1b2f6cb75540fea6de154a91e4d242da.mesh", "res://.godot/imported/camada3_gazebo_5_telhado.obj-1b2f6cb75540fea6de154a91e4d242da.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
