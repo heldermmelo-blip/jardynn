@@ -120,3 +120,15 @@ def test_gazebo_has_materials_style_and_a_ruined_roof_in_some_cases(tmp_path):
     )
     com_telhado = sum("telhado" in generate_gazebo(random.Random(s), out_path=os.path.join(tmp_path, "i.obj"), ruina=False)[1][0]["malhas"] for s in range(10))
     assert 10 <= sem_telhado <= 30 and com_telhado == 10  # ~metade dos coretos em ruína perde o telhado
+
+
+def test_door_arch_filigree_stays_inside_the_half_disc_and_thins_out_in_ruins():
+    esq, dir_ = np.array([0.0, 0.0, 2.5]), np.array([1.4, 0.0, 2.5])
+    inteiro = ferragens.arco_art_nouveau(random.Random(3), esq, dir_)
+    pontos = np.vstack([v for v, _ in inteiro["ferro"]])
+    centro, w = np.array([0.7, 0.0, 2.5]), 0.7
+    # tudo acima da linha do arco e dentro do meio-disco (com folga do raio do tubo)
+    assert (pontos[:, 2] >= 2.5 - 0.02).all()
+    assert (np.linalg.norm(pontos - centro, axis=1) <= w * 1.02).all()
+    ruina = [ferragens.arco_art_nouveau(random.Random(s), esq, dir_, ruina=True) for s in range(12)]
+    assert min(len(r["ferro"]) for r in ruina) < len(inteiro["ferro"])

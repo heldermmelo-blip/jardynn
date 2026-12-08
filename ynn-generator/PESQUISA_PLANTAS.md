@@ -1,6 +1,6 @@
 # Pesquisa: plantas e árvores ornamentais exóticas para o jogo
 
-Levantamento para ampliar as espécies de `gielis.plants` (hoje 23: ver
+Levantamento para ampliar as espécies de `gielis.plants` (eram 23 ao começar; hoje 42: ver
 `gielis-equations/README.md`). Os fatos abaixo vêm das fontes listadas no fim;
 o que é conhecimento geral meu, sem fonte conferida, está marcado com **(geral)**.
 Conferir tamanhos e datas em fonte botânica antes de usar como regra de jogo — as
@@ -45,7 +45,11 @@ Tudo aqui é pra **forma e ambientação**; textos de tabela continuam originais
 > **Andamento:** o lote 1 está feito. Araucária e dracena-dragão saíram como árvores por L-system
 > (`gielis.plants.lsystem`); baobá, samambaia arbórea, cica, nepentes, vitória-régia e flor-cadáver
 > estão em `gielis.plants.exoticas` e já entram na vegetação (`tables.VEGETATION`), nos temas de
-> flora das estufas e nos lagos. O lote 2 segue pendente.
+> flora das estufas e nos lagos. O lote 2 também está feito: as oito espécies estão em
+> `gielis.plants.raras` (ginkgo e paulownia como árvores por L-system com folha e flor próprias) e entram
+> na vegetação por banda (as mais estranhas, como a rafflesia, só no núcleo selvagem) e nos temas de
+> flora das estufas. Ficam pendentes os itens da tabela que não entraram em lote nenhum (dioneia, drosera,
+> sarracenia, lótus, tillandsia, medronheiro, bananeira alta, lírio-vodu).
 
 1. **Lote 1 (barato, alto impacto):** `araucaria`, `dracena_dragao`, `baoba`, `samambaia_arborea`, `nepentes`, `vitoria_regia`, `flor_cadaver`, `cica`.
 2. **Lote 2:** `welwitschia`, `lithops`, `tacca`, `bromelia`, `platycerium`, `ginkgo`, `paulownia`, `rafflesia`.

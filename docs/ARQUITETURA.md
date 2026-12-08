@@ -33,11 +33,11 @@ gerador. Para rodar e testar, veja o [README da raiz](../README.md).
 | Módulo | Responsabilidade |
 |---|---|
 | `gielis.superformula`, `lame`, `curves`... | As equações do livro de Gielis (catálogo em `EQUATIONS.md`). |
-| `gielis.plants` | Plantas: ramificadas (`skeleton`), flores (`flowers`), árvores por L-system (`lsystem`), exóticas (`exoticas`). `generate_plant(rng, espécie, out_path)` é a porta de entrada. |
+| `gielis.plants` | Plantas: ramificadas (`skeleton`), flores (`flowers`), árvores por L-system (`lsystem`), exóticas (`exoticas`) e raras (`raras`). `generate_plant(rng, espécie, out_path)` é a porta de entrada. |
 | `gielis.greenhouse` | Casas de vidro e ferro (núcleo poligonal, alas, cúpulas), uma malha por material. |
 | `gielis.structures` | A torre enterável (com porta, venezianas, escada, tapete...) e o gazebo. |
 | `gielis.pitoresco` | Fonte, estátuas, labirinto, mausoléu, lagos, gramado de xadrez, escadaria, casa inclinada. |
-| `gielis.ferragens` | Grades art nouveau, balaustradas de pedra com jarros, corrimãos rústicos; versão inteira ou em ruína. |
+| `gielis.ferragens` | Grades art nouveau (e a filigrana do arco das portas das estufas), balaustradas de pedra com jarros, corrimãos rústicos; versão inteira ou em ruína. |
 | `ynn.tables` | Todas as tabelas (Locais, Detalhes, conteúdo de estufas e torres, vegetação...). |
 | `ynn.pointcrawl` | O mapa de pontos e as rolagens de Local e Detalhe. |
 | `ynn.layout`, `ynn.terrain` | Posicionamento dos lotes e relevo (diamond-square localizado). |
@@ -119,7 +119,7 @@ o Godot usa só o nome do arquivo.
 
 - **Nova planta**: escreva `gerar_x(rng, altura=None)` devolvendo `(partes, segmentos)`,
   registre em `gielis.plants` (flores em `flowers.GERADORES_FLOR`, exóticas em
-  `exoticas.EXOTICAS`, L-systems em `lsystem.GRAMATICAS`); depois use-a em
+  `exoticas.EXOTICAS`, `raras.RARAS`, L-systems em `lsystem.GRAMATICAS`); depois use-a em
   `tables.VEGETATION`, nos temas de estufa (`generator.ESTUFA_TEMAS`) ou nos canteiros.
 - **Nova estrutura pitoresca**: função em `gielis.pitoresco` que devolve `(path, info)` com
   `malhas` e `raio_ocupado`, entrada em `pitoresco.GERADORES`, uma cor por grupo em

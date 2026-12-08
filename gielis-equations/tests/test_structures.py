@@ -184,3 +184,16 @@ def test_tower_is_deterministic_across_all_materials(tmp_path):
     _, b = generate_tower(random.Random(8), 4, out_path=os.path.join(tmp_path, "b.obj"))
     for grupo in a[0]["malhas"]:
         assert open(a[0]["malhas"][grupo]).read() == open(b[0]["malhas"][grupo]).read()
+
+
+def test_tower_roof_grows_with_the_tower(tmp_path):
+    def altura_do_telhado(n_andares, semente):
+        _, esq = generate_tower(random.Random(semente), n_andares, out_path=os.path.join(tmp_path, f"r{n_andares}_{semente}.obj"))
+        topo = _vertices(esq[0]["malhas"]["telhado"])[:, 1].max()
+        return topo - esq[0]["altura_total"]
+
+    baixas = [altura_do_telhado(3, s) for s in range(4)]
+    altas = [altura_do_telhado(8, s) for s in range(4)]
+    assert all(3.3 <= h <= 4.8 for h in baixas)
+    assert all(4.8 <= h <= 6.8 for h in altas)
+    assert sum(altas) / 4 > sum(baixas) / 4 + 1.0

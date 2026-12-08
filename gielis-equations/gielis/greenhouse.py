@@ -15,9 +15,11 @@ remapeia pra Y-up na escrita.
 
 import math
 import os
+import random
 
 import numpy as np
 
+from .ferragens import arco_art_nouveau
 from .plants.mesh_utils import tube_mesh, write_obj
 
 STORY = 2.6
@@ -144,6 +146,11 @@ class _Builder:
             self.beam(p, q, 0.035, droppable=False)
             self.triangle(center, p, q)
         self.beam(center, center + UP * w, 0.02)
+        # filigrana de ferro no meio-disco do arco (sorteada à parte, pra não
+        # embaralhar o resto da geração); na estufa em ruína, falta haste
+        filigrana = arco_art_nouveau(random.Random(self.rng.random()), left, right, ruina=bool(self.rib_loss))
+        for partes in filigrana.values():
+            self.parts["moldura"].extend(partes)
 
     # --- parede reta ------------------------------------------------------
     def wall(self, a, b, floors, openings=(), door_t=None):

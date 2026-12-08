@@ -15,6 +15,7 @@ from . import foliage
 from .exoticas import ARVORES_EXOTICAS, EXOTICAS
 from .flowers import ESPECIES_FLORES, GERADORES_FLOR
 from .lsystem import ESPECIES_L, gerar_arvore_l
+from .raras import ARVORES_RARAS, RARAS
 from .mesh_utils import orthonormal_basis, rotate_around_axis, tube_mesh, write_obj
 from .skeleton import generate_skeleton
 
@@ -322,6 +323,7 @@ def _generate_topiary(rng):
 SPECIAL_SPECIES = {
     **GERADORES_FLOR,
     **{nome: (lambda rng, nome=nome: EXOTICAS[nome](rng)) for nome in EXOTICAS},
+    **{nome: (lambda rng, nome=nome: RARAS[nome](rng)) for nome in RARAS},
     **{nome: (lambda rng, nome=nome: gerar_arvore_l(rng, nome)) for nome in ESPECIES_L},
     "cogumelo": _generate_mushroom,
     "samambaia": _generate_fern,
@@ -404,6 +406,8 @@ def generate_plant(rng, species, out_path=None, altura=None, **skeleton_override
         parts, skeleton = _generate_branching_plant(rng, params)
     elif species in ARVORES_EXOTICAS and altura is not None:
         parts, skeleton = EXOTICAS[species](rng, altura)  # árvore exótica com a altura pedida
+    elif species in ARVORES_RARAS and altura is not None:
+        parts, skeleton = RARAS[species](rng, altura)  # árvore rara com a altura pedida
     elif species in ESPECIES_L:
         parts, skeleton = gerar_arvore_l(rng, species, altura)  # altura em metros; sem ela, sorteia de muda a veterana
     elif species in SPECIAL_SPECIES:

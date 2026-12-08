@@ -132,6 +132,53 @@ def painel_art_nouveau(rng, origem, u, v, largura, altura, grupo="ferro", ruina=
     return grupos
 
 
+def arco_art_nouveau(rng, esquerda, direita, grupo="ferro", ruina=False):
+    """Filigrana art nouveau que preenche o meio-disco sob um arco de porta.
+
+    O arco vai de `esquerda` a `direita` (pontos 3D à mesma altura) e sobe em Z, como
+    em `greenhouse._Builder.arch`. Dentro dele sobe um caule central que termina num
+    botão, e de 2 a 3 pares de hastes em chicote saem do pé do caule, abrem-se em
+    leque e acabam em gavinha — tudo no plano do arco e sempre dentro do meio-disco.
+    Na ruína, hastes se perdem. Devolve um dict de grupos (só `grupo` é usado)."""
+    grupos = _novo()
+    esquerda = np.asarray(esquerda, float)
+    direita = np.asarray(direita, float)
+    centro = (esquerda + direita) / 2.0
+    w = float(np.linalg.norm(direita - esquerda)) / 2.0
+    if w < 1e-6:
+        return grupos
+    u = (direita - esquerda) / (2.0 * w)
+    v = np.array([0.0, 0.0, 1.0])
+    raio = max(0.012, w * 0.03)
+
+    def perde():
+        """Sorteia se uma haste se perdeu (só na ruína)."""
+        return ruina and rng.random() < RUINA_PERDE_PAINEL * 0.6
+
+    if not perde():
+        topo = w * rng.uniform(0.5, 0.65)
+        _polilinha(grupos, grupo, [(0.0, 0.03 * w), (0.0, topo)], centro, u, v, raio * 1.2)
+        bv, bf = _uv_sphere(centro + v * (topo + 0.05 * w), raio * 2.6, squash=1.4, n_lat=4, n_lon=6)
+        grupos[grupo].append((bv, bf))
+    n_pares = rng.randint(2, 3)
+    for k in range(n_pares):
+        # cada par abre mais que o anterior: de ~25 graus da vertical até ~70
+        fi = math.radians(25 + 45 * k / max(1, n_pares - 1)) + rng.uniform(-0.06, 0.06)
+        r = w * rng.uniform(0.7, 0.8)
+        for lado in (-1, 1):
+            if perde():
+                continue
+            p3 = np.array([lado * r * math.sin(fi), r * math.cos(fi)])
+            p0 = np.array([0.0, 0.03 * w])
+            # "S" do chicote: a haste sobe, abre pro lado e volta pra dentro na ponta
+            p1 = np.array([lado * w * 0.12, p3[1] * 0.45])
+            p2 = np.array([lado * (abs(p3[0]) + w * 0.1), p3[1] * 0.75])
+            _polilinha(grupos, grupo, _bezier(p0, p1, p2, p3), centro, u, v, raio)
+            gav = _espiral(p3, w * rng.uniform(0.05, 0.075), rng.uniform(1.0, 1.5), rng.uniform(0, 2 * math.pi), -lado)
+            _polilinha(grupos, grupo, gav, centro, u, v, raio * 0.85)
+    return grupos
+
+
 def grade_simples(rng, origem, u, v, largura, altura, grupo="ferro", ruina=False, madeira=False):
     """Grade de barras verticais com duas travessas — o mais simples (janela de
     porão, portinhola); na ruína, algumas barras faltam."""

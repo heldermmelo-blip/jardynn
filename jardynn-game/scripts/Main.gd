@@ -60,7 +60,7 @@ const COLOR_MORTO := Color(0.3, 0.22, 0.14)
 const COLOR_PISO_PRETO := Color(0.06, 0.06, 0.07)
 const COLOR_PISO_BRANCO := Color(0.88, 0.87, 0.82)
 const COLOR_PLANTA_MORTA := Color(0.36, 0.27, 0.16)
-const ARVORES_GRANDES := ["carvalho", "salgueiro", "pinheiro", "araucaria", "dracena_dragao", "baoba", "samambaia_arborea", "cica"]
+const ARVORES_GRANDES := ["carvalho", "salgueiro", "pinheiro", "araucaria", "dracena_dragao", "baoba", "samambaia_arborea", "cica", "ginkgo", "paulownia"]
 const COR_FLORA_ESTUFA := {
 	"cacto_coluna": Color(0.3, 0.55, 0.32),
 	"cacto_barril": Color(0.35, 0.6, 0.3),

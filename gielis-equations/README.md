@@ -76,23 +76,26 @@ pela Superfórmula (Eq. 5.8).
 import random
 from gielis.plants import SPECIES, generate_plant
 
-print(len(SPECIES), SPECIES)  # 34 espécies
+print(len(SPECIES), SPECIES)  # 42 espécies
 path, skeleton = generate_plant(random.Random(42), "arvore")
 ```
 
-São 34 espécies: ramificadas (`arvore`, `arbusto`, `espinheiro`, `bambu`, `videira`),
+São 42 espécies: ramificadas (`arvore`, `arbusto`, `espinheiro`, `bambu`, `videira`),
 de geometria própria (`cogumelo`, `samambaia`, `cacto_coluna`, `cacto_barril`, `agave`,
 `palmeira`, `folha_larga`, `cipreste`, `topiaria`), seis **exóticas** ornamentais (`baoba`,
 `samambaia_arborea`, `cica`, `nepentes`, `vitoria_regia` e `flor_cadaver`, em
 `gielis.plants.exoticas`: as três primeiras são árvores e aceitam uma `altura` do tronco, e
-as coloridas levam cor de vértice) e nove **flores**
+as coloridas levam cor de vértice), oito **raras** (`welwitschia`, `lithops`, `tacca`,
+`bromelia`, `platycerium`, `ginkgo`, `paulownia` e `rafflesia`, em `gielis.plants.raras`: todas
+levam cor de vértice; `ginkgo` e `paulownia` são árvores por L-system, com folhas em leque e
+cachos de flores próprios, e aceitam `altura`) e nove **flores**
 (`flor`, `rosa`, `dalia`, `margarida`, `girassol`, `tulipa`, `lavanda`, `nenufar`,
 `orquidea`, em `gielis.plants.flowers`). Cada anel de pétalas vem da Superfórmula
 (Eq. 5.8), com a borda elevada em taça e empilhado em camadas (rosa e dália têm
 várias, margarida duas); cada flor sorteia uma cor da paleta da espécie e o `.obj`
 sai com **cor de vértice** (`v x y z r g b`: haste e folhas verdes, corola e miolo
 coloridos), que o Godot importa e usa com `vertex_color_use_as_albedo`. Espécies sem
-cor continuam com o `.obj` de sempre. As ferragens e parapeitos (grades art nouveau, balaustradas de pedra com jarros, corrimãos
+cor continuam com o `.obj` de sempre. As ferragens e parapeitos (grades art nouveau, a filigrana de ferro que preenche o arco das portas das estufas, balaustradas de pedra com jarros, corrimãos
 rústicos, em versão inteira ou em ruína, com musgo) ficam em `gielis.ferragens`. As árvores
 `arvore`, `arbusto`, `espinheiro`, `bambu` e `videira` usam uma recursão estocástica
 (`skeleton.py`); outras cinco são **L-systems** (`gielis.plants.lsystem`): `carvalho`,

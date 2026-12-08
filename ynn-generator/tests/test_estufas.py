@@ -360,3 +360,35 @@ def test_small_greenhouses_skip_the_tall_exotics_and_trees_inside_are_saplings(m
     for seed in range(40):
         generator.sortear_flora_interna(random.Random(seed), [pequena], 1.6, False, ".", "t", tema="tropical", densidade="selva")
     assert not set(alturas) & set(generator.ESTUFA_ESPECIES_ALTAS)
+
+
+def test_rare_species_join_the_vegetation_by_band_and_the_greenhouse_themes():
+    from gielis.plants import ARVORES_RARAS, ESPECIES_RARAS, SPECIES
+
+    por_especie = {e: bands for _, bands, e in tables.VEGETATION if e in ESPECIES_RARAS}
+    assert set(por_especie) == set(ESPECIES_RARAS)  # cada uma aparece na tabela de vegetação
+    assert por_especie["rafflesia"] == ("nucleo_selvagem",)  # a mais estranha só no fundo
+    assert "nucleo_selvagem" not in por_especie["ginkgo"] and "nucleo_selvagem" not in por_especie["paulownia"]
+    temas = generator.ESTUFA_TEMAS
+    assert {"welwitschia", "lithops"} <= set(temas["deserto"])
+    assert {"bromelia", "platycerium", "tacca", "rafflesia"} <= set(temas["tropical"])
+    assert {"ginkgo", "paulownia"} <= set(temas["formal"]) and {"tacca", "platycerium"} <= set(temas["sombra"])
+    assert {e for lista in temas.values() for e in lista} <= set(SPECIES)
+    assert set(ARVORES_RARAS) <= set(generator.ESTUFA_ESPECIES_ALTAS) and set(ARVORES_RARAS) <= set(generator._ARVORES_COM_ALTURA)
+
+
+def test_rare_trees_inside_a_greenhouse_are_saplings_with_a_height(monkeypatch):
+    alturas = {}
+
+    def captura(rng, especie, out_path=None, altura=None, **kw):
+        alturas.setdefault(especie, set()).add(altura)
+        return out_path, []
+
+    monkeypatch.setattr(generator, "_generate_plant_mesh", captura)
+    quadrado = [(-5.0, -5.0), (5.0, -5.0), (5.0, 5.0), (-5.0, 5.0)]
+    for seed in range(60):
+        generator.sortear_flora_interna(random.Random(seed), [quadrado], 5.0, False, ".", "t", tema="formal", densidade="densa")
+    lo, hi = generator.ESTUFA_ARVORE_ALTURA
+    for especie in ("ginkgo", "paulownia"):
+        assert especie in alturas and all(a is not None and lo <= a <= hi for a in alturas[especie])
+    assert alturas.get("rosa") == {None}  # as flores não levam altura

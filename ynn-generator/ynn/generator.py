@@ -18,9 +18,9 @@ for _sibling in ("lotfp-rules", "gielis-equations"):
 from lotfp.character import create_character  # noqa: E402
 from lotfp import spells as _lotfp_spells  # noqa: E402
 from gielis.plants import generate_fallen_branch as _generate_fallen_branch_mesh  # noqa: E402
-from gielis.plants import ARVORES_EXOTICAS, ESPECIES_L  # noqa: E402
+from gielis.plants import ARVORES_EXOTICAS, ARVORES_RARAS, ESPECIES_L  # noqa: E402
 
-_ARVORES_COM_ALTURA = tuple(ESPECIES_L) + tuple(ARVORES_EXOTICAS)  # espécies que aceitam uma altura-alvo
+_ARVORES_COM_ALTURA = tuple(ESPECIES_L) + tuple(ARVORES_EXOTICAS) + tuple(ARVORES_RARAS)  # espécies que aceitam uma altura-alvo
 from gielis.plants import generate_plant as _generate_plant_mesh  # noqa: E402
 from gielis import ferragens as _ferragens  # noqa: E402
 from gielis import pitoresco as _pitoresco  # noqa: E402
@@ -114,14 +114,14 @@ ESTUFA_PISO_XADREZ_COM = (6, 10)  # o salão de chá e as gaiolas de ouro: pisos
 # desde vazia até uma selva fechada; as em ruína têm menos plantas e boa
 # parte delas morta. Espécies são de `gielis.plants`.
 ESTUFA_TEMAS = {
-    "deserto": ("cacto_coluna", "cacto_barril", "agave", "dracena_dragao", "baoba", "cica"),
-    "tropical": ("palmeira", "folha_larga", "samambaia", "videira", "orquidea", "samambaia_arborea", "cica", "nepentes", "flor_cadaver"),
-    "formal": ("topiaria", "cipreste", "rosa", "dalia", "tulipa", "arbusto"),
+    "deserto": ("cacto_coluna", "cacto_barril", "agave", "dracena_dragao", "baoba", "cica", "welwitschia", "lithops"),
+    "tropical": ("palmeira", "folha_larga", "samambaia", "videira", "orquidea", "samambaia_arborea", "cica", "nepentes", "flor_cadaver", "bromelia", "platycerium", "tacca", "rafflesia"),
+    "formal": ("topiaria", "cipreste", "rosa", "dalia", "tulipa", "arbusto", "ginkgo", "paulownia"),
     "orquidario": ("orquidea", "samambaia", "folha_larga"),
-    "sombra": ("samambaia", "cogumelo", "videira", "arbusto", "nepentes"),
+    "sombra": ("samambaia", "cogumelo", "videira", "arbusto", "nepentes", "tacca", "platycerium"),
 }
 ESTUFA_TEMA_MISTO_CHANCE = 0.3  # só vale quando o tema não vem do conteúdo
-ESTUFA_ESPECIES_ALTAS = ("palmeira", "cipreste", "dracena_dragao", "baoba", "samambaia_arborea", "flor_cadaver")  # não cabem nas pequenas
+ESTUFA_ESPECIES_ALTAS = ("palmeira", "cipreste", "dracena_dragao", "baoba", "samambaia_arborea", "flor_cadaver", "ginkgo", "paulownia")  # não cabem nas pequenas
 ESTUFA_ARVORE_ALTURA = (2.5, 4.5)  # as árvores de L-system dentro de uma estufa são mudas, não veteranas
 ESTUFA_FLORA_ALTURA_MIN_RAIO = 3.2
 # densidade -> (plantas por m², peso se conservada, peso se em ruína)

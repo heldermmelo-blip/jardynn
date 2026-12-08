@@ -294,8 +294,12 @@ def _generate_tower(rng, n_floors, roof=True, estilo=None, ruina=False):
         grupos["madeira"].append(tube_mesh(step, n_sides=4, cross_section_n=4.0))
 
     if roof:
+        # O telhado cresce com a torre: uma base proporcional ao raio e um acréscimo
+        # pela altura, pra uma torre de 8 andares não ter o mesmo chapéu achatado
+        # de uma de 3 (de ~4 m numa baixa a ~6 m numa alta).
+        altura_telhado = radius_at(total_h) * rng.uniform(0.9, 1.2) + 0.1 * total_h
         roof_v, roof_f = cap_mesh(
-            radius=radius_at(total_h) * 1.25, height=rng.uniform(2.8, 4.0), n_sides=sides, cross_section_n=2.0
+            radius=radius_at(total_h) * 1.25, height=altura_telhado, n_sides=sides, cross_section_n=2.0
         )
         grupos["telhado"].append((roof_v + np.array([0.0, 0.0, total_h]), roof_f))
     else:
