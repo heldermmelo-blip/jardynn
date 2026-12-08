@@ -201,6 +201,11 @@ corpo, o som de tesoura sem origem) não tem ficha nenhuma — são
 deliberadamente só atmosfera. Veja `camada5_com_criaturas_exemplo.md`
 para um exemplo.
 
+Cada criatura do bestiário também tem um **modelo 3D** (`gielis.criaturas`, uma função por
+criatura). `generate_nivel` termina chamando `_dar_corpo_as_criaturas`, que percorre o nível
+pronto e grava, em cada ficha instanciada (`criatura`), o `.obj` em `malha_obj`; a ficha
+carrega a `chave` do bestiário pra isso. O modo `grade` (antigo) não gera as malhas.
+
 ## Relevo (descritor de localidade)
 
 Cada camada sorteia, uma única vez, um "descritor de localidade" em

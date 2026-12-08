@@ -23,6 +23,7 @@ from gielis.plants import ARVORES_EXOTICAS, ARVORES_RARAS, ESPECIES_L  # noqa: E
 _ARVORES_COM_ALTURA = tuple(ESPECIES_L) + tuple(ARVORES_EXOTICAS) + tuple(ARVORES_RARAS)  # espécies que aceitam uma altura-alvo
 from gielis.plants import generate_plant as _generate_plant_mesh  # noqa: E402
 from gielis import ferragens as _ferragens  # noqa: E402
+from gielis.criaturas import gerar_criatura as _gerar_malha_criatura  # noqa: E402
 from gielis import pitoresco as _pitoresco  # noqa: E402
 from gielis.structures import generate_gazebo as _generate_gazebo_mesh  # noqa: E402
 from gielis.greenhouse import generate_greenhouse as _generate_greenhouse_mesh  # noqa: E402
@@ -835,6 +836,31 @@ def _ruina(efeitos):
     return not any(e in efeitos for e in DETALHES_INTEIROS)
 
 
+def _dar_corpo_as_criaturas(rng, nivel, out_dir):
+    """Percorre o nível pronto e gera a malha 3D (`gielis.criaturas`) de cada criatura
+    instanciada — numa área, num andar de torre, no conteúdo de uma estufa —, guardando o
+    caminho do `.obj` em `criatura["malha_obj"]`. Roda por último, pra não mexer no sorteio de
+    mais nada. Criaturas em grupo (pássaros, jarros...) saem numa malha só; quem lê o nível
+    (o Godot) repete o jarro `quantidade` vezes."""
+    contador = [0]
+
+    def percorre(o):
+        """Desce por dicts e listas atrás de `criatura` com `chave` e ainda sem malha."""
+        if isinstance(o, dict):
+            c = o.get("criatura")
+            if isinstance(c, dict) and "chave" in c and "malha_obj" not in c:
+                contador[0] += 1
+                caminho = os.path.join(out_dir, f"criatura_{contador[0]}_{c['chave']}.obj")
+                c["malha_obj"], _ = _gerar_malha_criatura(rng, c["chave"], caminho)
+            for v in o.values():
+                percorre(v)
+        elif isinstance(o, list):
+            for v in o:
+                percorre(v)
+
+    percorre(nivel)
+
+
 def generate_nivel(
     rng,
     profundidade_max=4,
@@ -996,4 +1022,5 @@ def generate_nivel(
         posicao[mais_fundo]["saida_nivel"] = True
         nivel["layout"]["portas_estufa"] = colossal["portas"]
         nivel["estufa_colossal"] = colossal
+    _dar_corpo_as_criaturas(rng, nivel, out_dir)
     return nivel

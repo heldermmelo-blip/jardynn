@@ -37,6 +37,7 @@ gerador. Para rodar e testar, veja o [README da raiz](../README.md).
 | `gielis.greenhouse` | Casas de vidro e ferro (núcleo poligonal, alas, cúpulas), uma malha por material. |
 | `gielis.structures` | A torre enterável (com porta, venezianas, escada, tapete...) e o gazebo. |
 | `gielis.pitoresco` | Fonte, estátuas, labirinto, mausoléu, lagos, gramado de xadrez, escadaria, casa inclinada. |
+| `gielis.criaturas` | As 14 criaturas do bestiário (`ynn.creatures`) em malha 3D parada, com cor de vértice. `gerar_criatura(rng, chave, out_path)`. |
 | `gielis.ferragens` | Grades art nouveau (e a filigrana do arco das portas das estufas), balaustradas de pedra com jarros, corrimãos rústicos; versão inteira ou em ruína. |
 | `ynn.tables` | Todas as tabelas (Locais, Detalhes, conteúdo de estufas e torres, vegetação...). |
 | `ynn.pointcrawl` | O mapa de pontos e as rolagens de Local e Detalhe. |
@@ -93,7 +94,7 @@ O resto depende do `tipo`:
 
 | `tipo` | Campos principais |
 |---|---|
-| `area` | `area_index` (cruza com `areas[]`: `text`, `npc`, `criatura`, `plantas_obj`, `galhos_caidos_obj`, `especie_vegetacao`) |
+| `area` | `area_index` (cruza com `areas[]`: `text`, `npc`, `criatura` (com `chave` e `malha_obj`), `plantas_obj`, `galhos_caidos_obj`, `especie_vegetacao`) |
 | `canteiro` | `especie`, `plantas_obj` |
 | `estufa` / `orquidario` | `estufas[]` (uma por dado: `dado`, `resultado`, `x`, `z` locais, `planta`, `malhas`, `conteudo`, `flora_interna`, `rotacao_y`), `raio_ocupado` |
 | `torre` | `malhas`, `geometria` (raios dos andares, porta, `janelas`), `conteudo` (`andares[]`, topo duplo), `escalada`, `porta`, `hera_obj`, `trepadeiras_obj`, `inclinacao`, `estilo` |

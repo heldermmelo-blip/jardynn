@@ -49,6 +49,7 @@ const TorreProps = preload("res://scripts/TorreProps.gd")
 
 const COLOR_TERRENO := Color(0.22, 0.3, 0.16)
 const COLOR_PLANTA := Color(0.28, 0.5, 0.22)
+const COR_CRIATURA := Color(0.8, 0.78, 0.72)  # só vale se a malha da criatura vier sem cor de vértice
 const COLOR_FLOR := Color(0.85, 0.4, 0.55)
 const COLOR_HERA := Color(0.16, 0.38, 0.18)
 const COLOR_GALHO := Color(0.38, 0.26, 0.16)
@@ -285,6 +286,9 @@ func _spawn_estufa(plot: Dictionary, x: float, z: float, terreno) -> void:
 		add_child(raiz)
 		_spawn_malhas_estufa(casa.get("malhas", {}), planta, raiz)
 		_spawn_flora_interna(casa.get("flora_interna"), raiz)
+		var habitante = conteudo.get("criatura")
+		if habitante != null:
+			_spawn_criatura(habitante, raiz, Vector3.ZERO, randf_range(0.0, TAU), 1.0, int(conteudo.get("quantidade", 1)), 1.6)
 
 
 ## "Teto de Vidro": o lugar inteiro fica dentro de uma estufa gigante, uma
@@ -724,6 +728,9 @@ func _spawn_props_torre(plot: Dictionary, torre: Node3D) -> void:
 		if prop != null:
 			altura_prop = TorreProps.build(str(prop), raiz) * escala
 
+		if andar.get("criatura") != null:
+			_spawn_criatura(andar.get("criatura"), raiz, Vector3(0.0, 0.0, 0.9), PI * 0.5)
+
 		var nome = str(andar.get("rotulo", ""))
 		if andar.get("criatura") != null:
 			nome = str(andar.get("criatura").get("nome"))
@@ -764,6 +771,48 @@ func _spawn_area(area: Dictionary, base_x: float, base_z: float, terreno) -> voi
 
 	for branch_path in area.get("galhos_caidos_obj", []):
 		_spawn_fallen_branch(branch_path, base_x, base_z, terreno)
+
+	if creature != null:
+		var cx = base_x + scatter_radius * 0.35
+		var cz = base_z - scatter_radius * 0.35
+		_spawn_criatura(creature, self, Vector3(cx, _height_at(terreno, cx, cz) if terreno != null else 0.0, cz), randf_range(0.0, TAU))
+
+
+## Instancia a malha 3D de uma criatura (`criatura.malha_obj`, de `gielis.criaturas`) sob
+## `pai`, em `pos`, com um rótulo flutuante do nome. `copias` > 1 repete a malha espalhada num
+## raio `espalhar` em volta de `pos` (os jarros carnívoros são 2 a 5). As criaturas ficam
+## paradas: o jogo ainda não as anima.
+func _spawn_criatura(criatura: Dictionary, pai: Node3D, pos: Vector3, rot_y: float, escala: float = 1.0, copias: int = 1, espalhar: float = 0.0) -> void:
+	var caminho = str(criatura.get("malha_obj", ""))
+	if caminho == "":
+		return
+	var res_path = plants_dir.path_join(caminho.replace("\\", "/").get_file())
+	var mesh = load(res_path)
+	if mesh == null:
+		push_warning("Malha de criatura não encontrada (reimporte o projeto): %s" % res_path)
+		return
+	var material = _material_planta(mesh, COR_CRIATURA, true)
+	for i in max(copias, 1):
+		var instancia = MeshInstance3D.new()
+		instancia.mesh = mesh
+		instancia.material_override = material
+		var desloc = Vector3.ZERO
+		if copias > 1:
+			var ang = TAU * i / copias + randf_range(-0.4, 0.4)
+			desloc = Vector3(cos(ang), 0.0, sin(ang)) * espalhar * randf_range(0.5, 1.0)
+		instancia.position = pos + desloc
+		instancia.rotation.y = rot_y + (randf_range(0.0, TAU) if copias > 1 else 0.0)
+		instancia.scale = Vector3.ONE * escala
+		pai.add_child(instancia)
+	var rotulo = Label3D.new()
+	rotulo.text = str(criatura.get("nome", "?"))
+	rotulo.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	rotulo.font_size = 36
+	rotulo.pixel_size = 0.005
+	rotulo.outline_size = 8
+	rotulo.modulate = Color(1.0, 0.82, 0.6)
+	rotulo.position = pos + Vector3(0.0, 2.6 * escala, 0.0)
+	pai.add_child(rotulo)
 
 
 ## Espalha várias cópias de uma malha de planta (uma das variantes de

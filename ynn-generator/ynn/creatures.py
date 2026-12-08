@@ -183,5 +183,6 @@ def instantiate_creature(rng, creature_key):
     template = CREATURES[creature_key]
     # cópia rasa: os PV rolados são do indivíduo; `ataques` continua compartilhado com o modelo
     creature = dict(template)
+    creature["chave"] = creature_key  # pra quem monta o nível gerar a malha 3D certa (`gielis.criaturas`)
     creature["pontos_de_vida"] = max(1, roll_dice(rng, template["dv"]))
     return creature

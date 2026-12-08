@@ -156,9 +156,11 @@ maior que a extensão da linha de áreas (`area_spacing` × nº de áreas, em
 - Sem UI ainda para exibir o texto das áreas dentro do jogo (hoje só vai
   pro console) — dá pra trocar por `Label3D`/`RichTextLabel` por cima de
   cada planta.
-- NPCs e criaturas são só impressos, não instanciados como personagens no
-  mundo 3D — os dados (atributos, PV, ataques etc.) já vêm prontos do JSON
-  para quando isso for implementado.
+- NPCs são só impressos, não instanciados como personagens no mundo 3D. As
+  **criaturas** aparecem como malha parada (`criatura.malha_obj`, de `gielis.criaturas`) com o
+  nome flutuando por cima: ao lado da vegetação de uma área, num canto do andar da torre onde
+  moram e no meio da estufa (os jarros carnívoros, repetidos de 2 a 5). Ainda não andam nem
+  atacam; a ficha (PV, ataques etc.) segue impressa no console.
 - `--plant-output-dir` grava o caminho completo do lado Python em cada
   entrada de `plantas_obj` no JSON; `Main.gd` extrai só o nome do arquivo
   e busca em `res://assets/plants/`, então o projeto continua funcionando
