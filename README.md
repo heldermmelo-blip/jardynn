@@ -68,6 +68,19 @@ Nos testes do gerador de níveis as plantas viram um `.obj` mínimo (`tests/conf
 porque a geração das malhas já é testada em `gielis-equations`; use
 `@pytest.mark.malha_real` para um teste que precise da malha de verdade.
 
+## Limpeza
+
+Cada nível regenerado deixa pra trás os `.obj` (e os `.obj.import` do Godot) do nível anterior.
+`tools/limpar_orfaos.py` lê o JSON do nível e acha tudo o que ele não usa mais:
+
+```bash
+python tools/limpar_orfaos.py            # só lista o que sobraria (não apaga nada)
+python tools/limpar_orfaos.py --apagar   # remove (git rm nos versionados; dá pra desfazer com git restore)
+```
+
+Rode a versão sem `--apagar` antes; a ferramenta se recusa a apagar se não achar o JSON do nível
+ou se ele não citar nenhuma malha. Depois de apagar, reabra o projeto no Godot (ou rode `--import`).
+
 ## Convenções
 
 - Código, comentários e docstrings em português.

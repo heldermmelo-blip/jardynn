@@ -4,3 +4,6 @@ __pycache__/
 .pytest_cache/
 gielis-equations/examples/output/
 ynn-generator/output/
+
+# Site Codicea: repositório git próprio dentro da pasta
+codicea-livros-pela-rede/
