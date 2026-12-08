@@ -6046,7 +6046,9 @@
                 "resistencia": 12,
                 "moral": 12,
                 "especial": "Não sai do lugar, mas ataca tudo ao alcance das gavinhas. Imune a veneno e a qualquer efeito que dependa de ver ou ouvir.",
-                "pontos_de_vida": 8
+                "chave": "jarro_carnivoro",
+                "pontos_de_vida": 8,
+                "malha_obj": "../jardynn-game/assets/plants\\criatura_1_jarro_carnivoro.obj"
               },
               "quantidade": 5
             },
@@ -6953,7 +6955,9 @@
         "resistencia": 13,
         "moral": 8,
         "especial": "Nunca é visto diretamente — só o movimento da grama sobre ele. Ataca e volta a submergir no mesmo turno.",
-        "pontos_de_vida": 17
+        "chave": "algo_sob_a_grama",
+        "pontos_de_vida": 17,
+        "malha_obj": "../jardynn-game/assets/plants\\criatura_2_algo_sob_a_grama.obj"
       },
       "especie_vegetacao": "platycerium",
       "plantas_obj": [
